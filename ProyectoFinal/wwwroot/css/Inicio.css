@@ -1,0 +1,227 @@
+﻿/* --- VARIABLES DE COLOR Y FUENTES (TEMA BALANCEADO MORADO Y BLANCO) --- */
+:root {
+    --purple-primary: #7F56D9; /* Morado principal para acentos */
+    --purple-dark: #6941C6; /* Morado oscuro para hover y elementos importantes */
+    --purple-deep-dark: #42307D; /* Morado muy oscuro para textos y títulos en tarjetas */
+    --page-bg: #F9F5FF; /* Fondo de página muy claro, con un toque de morado */
+    --card-bg: #FFFFFF; /* Fondo blanco puro para las tarjetas */
+    --text-dark: #101828; /* Texto oscuro principal */
+    --text-light: #667085; /* Texto secundario más claro */
+    --white: #FFFFFF;
+    --border-color: #E9D7FE; /* Borde de color morado claro */
+    --footer-bg: #212529; /* Un gris oscuro para el footer, más neutro */
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Fuente moderna y legible */
+    background-color: var(--page-bg); /* Fondo claro */
+    color: var(--text-dark); /* Texto oscuro por defecto */
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    background-color: var(--page-bg); /* Mantiene el fondo claro */
+    color: var(--text-dark);
+}
+
+.purple-text {
+    color: var(--purple-primary); /* El texto destacado en morado resalta sobre el fondo claro */
+}
+
+/* --- BOTONES --- */
+.btn-primary-purple {
+    background-color: var(--purple-primary);
+    border-color: var(--purple-primary);
+    color: var(--white);
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+    .btn-primary-purple:hover {
+        background-color: var(--purple-dark);
+        border-color: var(--purple-dark);
+        transform: translateY(-2px);
+        color: var(--white);
+    }
+
+.btn-outline-secondary-purple {
+    background-color: transparent;
+    border: 2px solid var(--purple-primary);
+    color: var(--purple-primary); /* Texto morado para que resalte en fondo claro */
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+    .btn-outline-secondary-purple:hover {
+        background-color: var(--purple-primary);
+        color: var(--white);
+    }
+
+/* --- SECCIÓN DE SERVICIOS --- */
+.services-section {
+    background-color: var(--white); /* Sección con fondo blanco para separar del fondo de página */
+    border-radius: 24px;
+    margin: 0 2rem; /* Margen para que se vea como un contenedor */
+}
+
+@media (max-width: 768px) {
+    .services-section {
+        margin: 0 1rem;
+    }
+}
+
+.services-section h2 {
+    color: var(--text-dark);
+}
+
+.service-card {
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--card-bg); /* Fondo blanco para la tarjeta */
+    display: flex;
+    flex-direction: column;
+}
+
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(127, 86, 217, 0.1); /* Sombra morada sutil */
+        border-color: var(--purple-primary);
+    }
+
+    .service-card .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        opacity: 1; /* Opacidad completa */
+    }
+
+    .service-card .card-body {
+        padding: 24px;
+        flex-grow: 1;
+    }
+
+    .service-card .card-title {
+        color: var(--purple-deep-dark); /* Título en morado oscuro */
+        font-size: 1.25rem;
+    }
+
+    .service-card .card-text {
+        color: var(--text-light); /* Texto secundario gris */
+    }
+
+    .service-card .card-footer {
+        background-color: transparent;
+        border-top: 1px solid var(--border-color);
+        padding: 16px 24px;
+    }
+
+.btn-link-purple {
+    color: var(--purple-primary); /* Enlace en morado */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+    .btn-link-purple:hover {
+        color: var(--purple-dark);
+        text-decoration: underline;
+    }
+
+/* --- FOOTER DETALLADO--- */
+.detailed-footer {
+    background-color: var(--footer-bg);
+    color: #adb5bd; /* Un gris más claro para mejor legibilidad */
+    padding: 60px 0 20px 0;
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-column .footer-title {
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.footer-column p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-column ul li {
+        margin-bottom: 12px;
+    }
+
+    .footer-column ul a {
+        color: #adb5bd;
+        text-decoration: none;
+        transition: color 0.3s ease, padding-left 0.3s ease;
+    }
+
+        .footer-column ul a:hover {
+            color: var(--white);
+            text-decoration: underline;
+            padding-left: 5px;
+        }
+
+.vigilado-img {
+    background-color: white;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.footer-social-links a {
+    color: #adb5bd;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+    .footer-social-links a:last-child {
+        margin-right: 0;
+    }
+
+    .footer-social-links a:hover {
+        color: var(--purple-primary);
+        transform: translateY(-3px);
+    }
+
+.footer-copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+    .footer-copyright p {
+        margin: 0;
+        color: #6c757d;
+    }
+
+/* Estilos para el Banner Carousel */
+#heroBanner .carousel-item {
+    height: 400px; /* Define una altura fija para el banner. Puedes ajustarla. */
+    background-color: #555; /* Color de fondo mientras carga la imagen */
+}
+
+    #heroBanner .carousel-item img {
+        height: 100%;
+        object-fit: cover; /* Esto asegura que la imagen cubra todo el espacio sin deformarse */
+        width: 100%;
+    }

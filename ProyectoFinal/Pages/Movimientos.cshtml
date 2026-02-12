@@ -1,0 +1,68 @@
+﻿@page
+@model ProyectoFinal.Pages.MovimientosModel
+@{
+    ViewData["Title"] = "Historial de Movimientos";
+}
+
+<div class="container transaction-container">
+    <h2 class="text-center">Historial de Movimientos</h2>
+    <hr />
+
+
+
+
+    @if (Model.Movimientos.Any())
+    {
+        @foreach (var cuenta in Model.UsuarioLogueado.Cuentas)
+        {
+            <h4 class="mt-4">@cuenta.TipoCuenta - @cuenta.NumeroCuenta</h4>
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Descripción</th>
+                        <th class="text-end">Monto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var movimientosCuenta = Model.Movimientos
+                        .Where(m => m.NumeroCuenta == cuenta.NumeroCuenta)
+                        .OrderByDescending(m => m.Fecha)
+                        .ToList();
+                    }
+                    @if (movimientosCuenta.Any())
+                    {
+                        @foreach (var mov in movimientosCuenta)
+                        {
+                            <tr>
+                                <td>@mov.Fecha.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td>@mov.Descripcion</td>
+                                <td class="text-end @(mov.Monto >= 0 ? "text-success" : "text-danger")">
+                                    @mov.Monto.ToString("C2")
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center">No hay movimientos en esta cuenta.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">
+            <h4>No se encontraron movimientos</h4>
+            <p>No hay movimientos registrados en ninguna de tus cuentas.</p>
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        <a asp-page="/Dashboard" class="btn btn-secondary">Volver al Menú</a>
+    </div>
+</div>

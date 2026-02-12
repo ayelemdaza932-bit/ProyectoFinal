@@ -1,0 +1,85 @@
+﻿/* registro.css */
+
+/* Contenedor principal para centrar el formulario */
+.registro-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 2rem 0;
+    background-color: #f0e6f7; /* Fondo morado claro */
+}
+
+/* Tarjeta de Registro */
+.card {
+    width: 100%;
+    max-width: 500px; /* Un poco más ancho para más campos */
+    border: none;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: #6a0dad; /* Morado principal */
+    color: white;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    border-bottom: 0;
+    padding: 1.5rem;
+}
+
+    .card-header h3 {
+        margin: 0;
+        font-weight: 300;
+    }
+
+.card-body {
+    padding: 2rem 2.5rem;
+}
+
+.card-footer {
+    background-color: #f8f9fa;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Campos del formulario */
+.form-control {
+    border-radius: 0.5rem;
+    padding: 1.2rem 1rem;
+    height: auto;
+}
+
+.form-floating > label {
+    padding: 1rem;
+}
+
+/* Botón de Registrarse */
+.btn-primary {
+    background-color: #6a0dad;
+    border-color: #6a0dad;
+    padding: 0.8rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+    .btn-primary:hover {
+        background-color: #530a8a;
+        border-color: #530a8a;
+        transform: translateY(-2px);
+    }
+
+/* Enlaces */
+.card-footer a {
+    color: #6a0dad;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+    .card-footer a:hover {
+        color: #530a8a;
+        text-decoration: underline;
+    }

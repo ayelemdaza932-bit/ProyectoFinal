@@ -1,0 +1,96 @@
+﻿@page
+@model CrearCuentaModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Crear Nueva Cuenta";
+}
+
+<div class="container transaction-container">
+    @if (Model.CuentaCreadaExitosamente != null)
+    {
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-check-circle fa-3x text-success mb-2"></i>
+                <h3 class="mb-1">¡Cuenta Creada con Éxito!</h3>
+                <p class="text-muted">Tu nuevo producto ya está activo.</p>
+                <hr />
+                <div class="text-start mx-auto" style="max-width:520px;">
+                    <p><strong>Número de Producto:</strong> @Model.CuentaCreadaExitosamente.NumeroCuenta</p>
+                    <p><strong>Tipo de Producto:</strong> @CultureInfo.CurrentCulture.TextInfo.ToTitleCase(Model.Input.TipoCuenta)</p>
+                    <p><strong>Saldo Inicial:</strong> @Model.CuentaCreadaExitosamente.Saldo.ToString("C2")</p>
+                    <p><strong>Fecha de Creación:</strong> @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+                <hr />
+                <a asp-page="/Dashboard" class="btn btn-primary mt-2">Volver al Menú Principal</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-header">
+                <strong>Crear Nueva Cuenta</strong>
+                <small class="text-muted">Selecciona el tipo de producto que deseas adquirir</small>
+            </div>
+            <div class="card-body">
+                <h2 class="visually-hidden">Crear Nueva Cuenta</h2>
+                <p class="text-muted mb-3">Selecciona el tipo de producto que deseas adquirir.</p>
+                <form method="post" class="needs-validation" novalidate>
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">@Model.ErrorMessage</div>
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="Input.TipoCuenta" class="form-label">Tipo de producto</label>
+                        <select asp-for="Input.TipoCuenta" class="form-select" id="tipoCuentaSelect">
+                            <option value="">Selecciona un producto...</option>
+                            <option value="ahorros">Cuenta de Ahorros</option>
+                            <option value="corriente">Cuenta Corriente</option>
+                            <option value="tarjeta">Tarjeta de Crédito</option>
+                        </select>
+                        <span asp-validation-for="Input.TipoCuenta" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3" id="cupoMaximoContainer" style="display: none;">
+                        <label asp-for="Input.CupoMaximo" class="form-label">Cupo máximo (solo tarjeta)</label>
+                        <input asp-for="Input.CupoMaximo" type="number" step="1000" class="form-control" placeholder="Ej: 1000000" />
+                        <span asp-validation-for="Input.CupoMaximo" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Crear Cuenta</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a asp-page="/Dashboard" class="btn btn-secondary">Volver al Menú</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tipoCuentaSelect = document.getElementById('tipoCuentaSelect');
+            const cupoMaximoContainer = document.getElementById('cupoMaximoContainer');
+
+            // Función para mostrar/ocultar el campo de cupo
+            function toggleCupoField() {
+                if (tipoCuentaSelect.value === 'tarjeta') {
+                    cupoMaximoContainer.style.display = 'block';
+                } else {
+                    cupoMaximoContainer.style.display = 'none';
+                }
+            }
+
+            // Llamar a la función al cargar la página (en caso de que haya un error de validación)
+            toggleCupoField();
+
+            // Llamar a la función cada vez que cambie la selección
+            tipoCuentaSelect.addEventListener('change', toggleCupoField);
+        });
+    </script>
+}
+
+

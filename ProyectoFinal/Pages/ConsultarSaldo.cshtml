@@ -1,0 +1,24 @@
+﻿@page
+@model ConsultarSaldoModel
+@{
+    ViewData["Title"] = "Consultar Saldo";
+}
+
+<div class="container transaction-container">
+    <h2 class="text-center">Saldos de tus Cuentas</h2>
+    <hr />
+    <div class="list-group">
+        @foreach (var cuenta in Model.UsuarioLogueado.Cuentas)
+        {
+            <div class="list-group-item">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">@cuenta.GetType().Name - @cuenta.NumeroCuenta</h5>
+                    <strong class="text-success fs-5">$@cuenta.Saldo.ToString("N2")</strong>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="text-center mt-4">
+        <a asp-page="/Dashboard" class="btn btn-secondary">Volver al Menú</a>
+    </div>
+</div>

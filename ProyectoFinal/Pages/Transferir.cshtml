@@ -1,0 +1,81 @@
+﻿@page
+@model TransferirModel
+@{
+    ViewData["Title"] = "Transferir Dinero";
+}
+
+<div class="container transaction-container">
+
+    @if (Model.TransaccionExitosa != null)
+    {
+        <!-- INICIO: COMPROBANTE DE ÉXITO -->
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="alert alert-success text-center" role="alert">
+                    <h4 class="alert-heading">¡Transferencia Exitosa!</h4>
+                    <p>La transacción ha sido procesada correctamente. Aquí está tu comprobante:</p>
+                    <hr>
+                    <div class="text-start">
+                        <p><strong>Desde la Cuenta:</strong> @Model.TransaccionExitosa.NumeroCuentaOrigen</p>
+                        <p><strong>Hacia la Cuenta:</strong> @Model.TransaccionExitosa.NumeroCuentaDestino</p>
+                        <p><strong>Monto Transferido:</strong> @Model.TransaccionExitosa.MontoTransferido.ToString("C2")</p>
+                        <p><strong>Nuevo Saldo en Cuenta Origen:</strong> @Model.TransaccionExitosa.NuevoSaldoOrigen.ToString("C2")</p>
+                        <p><strong>Fecha y Hora:</strong> @Model.TransaccionExitosa.FechaTransaccion.ToString("dd/MM/yyyy HH:mm:ss")</p>
+                    </div>
+                    <hr>
+                    <a asp-page="/Dashboard" class="btn btn-primary mt-2">Volver al Menú Principal</a>
+                </div>
+            </div>
+        </div>
+        <!-- FIN: COMPROBANTE DE ÉXITO -->
+    }
+    else
+    {
+       
+        <!-- INICIO: FORMULARIO DE TRANSFERENCIA -->
+        <h2 class="text-center">Realizar Transferencia</h2>
+        <p class="text-center text-muted">Envía dinero a otras cuentas MiPlata.</p>
+        <hr />
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form method="post">
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">@Model.ErrorMessage</div>
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="Input.NumeroCuentaOrigen" class="form-label">Cuenta origen</label>
+                        <!-- CORRECCIÓN: Cambiar Model.UsuarioLogueado.Cuentas por Model.CuentasOrigenDisponibles -->
+                        <select asp-for="Input.NumeroCuentaOrigen" class="form-select" asp-items="@(new SelectList(Model.CuentasOrigenDisponibles, "NumeroCuenta", "NumeroCuenta"))">
+                            <option value="">Selecciona una de tus cuentas...</option>
+                        </select>
+                        <span asp-validation-for="Input.NumeroCuentaOrigen" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.NumeroCuentaDestino" class="form-label">Cuenta destino</label>
+                        <input asp-for="Input.NumeroCuentaDestino" type="text" class="form-control" placeholder="Ingresa la cuenta destino" />
+                        <span asp-validation-for="Input.NumeroCuentaDestino" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Monto" class="form-label">Monto</label>
+                        <input asp-for="Input.Monto" type="number" step="0.01" class="form-control" placeholder="Ej: 10000" />
+                        <span asp-validation-for="Input.Monto" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Realizar Transferencia</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a asp-page="/Dashboard" class="btn btn-secondary">Volver al Menú</a>
+                </div>
+            </div>
+        </div>
+        <!-- FIN: FORMULARIO DE TRANSFERENCIA -->
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

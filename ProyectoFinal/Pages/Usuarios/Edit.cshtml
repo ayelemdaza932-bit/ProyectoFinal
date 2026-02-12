@@ -1,0 +1,78 @@
+﻿@page
+@model ProyectoFinal.Pages.Usuarios.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Usuario</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Usuario.Identificacion" />
+            <div class="form-group">
+                
+                <label asp-for="Usuario.NombreCompleto" class="control-label"></label>
+                <input asp-for="Usuario.NombreCompleto" class="form-control" />
+                <span asp-validation-for="Usuario.NombreCompleto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Usuario.NombreUsuario" class="control-label"></label>
+                <input asp-for="Usuario.NombreUsuario" class="form-control" />
+                <span asp-validation-for="Usuario.NombreUsuario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Usuario.Celular" class="control-label"></label>
+                <input asp-for="Usuario.Celular" class="form-control" />
+                <span asp-validation-for="Usuario.Celular" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Usuario.Clave" class="control-label"></label>
+                <input asp-for="Usuario.Clave" class="form-control" />
+                <span asp-validation-for="Usuario.Clave" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Usuario.Saldo" class="control-label"></label>
+                <input asp-for="Usuario.Saldo" class="form-control" />
+                <span asp-validation-for="Usuario.Saldo" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Usuario.Bloqueado" /> @Html.DisplayNameFor(model => model.Usuario.Bloqueado)
+                </label>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Usuario.TiempoBloqueo" class="control-label"></label>
+                <input asp-for="Usuario.TiempoBloqueo" class="form-control" />
+                <span asp-validation-for="Usuario.TiempoBloqueo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Usuario.IntentosFallidos" class="control-label"></label>
+                <input asp-for="Usuario.IntentosFallidos" class="form-control" />
+                <span asp-validation-for="Usuario.IntentosFallidos" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

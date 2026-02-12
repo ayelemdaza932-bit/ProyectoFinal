@@ -1,0 +1,100 @@
+﻿@page
+@model PagarTarjetaModel
+@using ProyectoFinal.Models
+@{
+    ViewData["Title"] = "Pagar Tarjeta";
+    // Preparamos las listas para usarlas más fácilmente en el HTML
+    var cuentasOrigen = Model.cuentasOrigen ?? new List<Cuenta>();
+    var tarjetasDestino = Model.tarjetasDestino ?? new List<Cuenta>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+}
+
+<div class="container transaction-container">
+    <h2 class="text-center">Pagar Tarjeta de Crédito</h2>
+    <hr>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+
+    @if (tarjetasDestino.Any())
+    {
+        <hr class="my-4">
+        <h4 class="text-center mb-3">Detalle de Deudas Activas</h4>
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Input.CuentaOrigen" class="form-label"><strong>Pagar desde la cuenta:</strong></label>
+                <select asp-for="Input.CuentaOrigen" class="form-select" asp-items="@(new SelectList(cuentasOrigen, "NumeroCuenta", "NumeroCuenta"))">
+                    <option value="">-- Elige una cuenta de origen --</option>
+                </select>
+                <span asp-validation-for="Input.CuentaOrigen" class="text-danger"></span>
+            </div>
+            <hr>
+
+            @foreach (var tarjeta in tarjetasDestino.OfType<TarjetaCredito>())
+            {
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <strong>Tarjeta terminada en @tarjeta.NumeroCuenta.Substring(tarjeta.NumeroCuenta.Length - 4)</strong>
+                        <button type="submit" name="accion" value="pagarTotal" asp-route-tarjetaNumero="@tarjeta.NumeroCuenta" class="btn btn-sm btn-outline-danger">
+                            Pagar Saldo Total (@((tarjeta.CupoMaximo - tarjeta.Saldo).ToString("C")))
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+
+                        @{
+                            // 1. Obtenemos los movimientos (asegurándonos de que no sea nulo)
+                            // 2. Filtramos solo los movimientos que tienen una Compra asociada (m.Compra != null)
+                            // 3. Filtramos solo las compras que aún no están totalmente pagadas
+                            var movimientosDeCompra = (tarjeta.Movimientos ?? new List<Movimiento>())
+                            .Where(m => m.Compra != null && m.Compra.CuotasPagadas < m.Compra.CuotasTotales)
+                            .ToList();
+                        }
+
+                        @if (movimientosDeCompra.Any())
+                        {
+                            <ul class="list-group list-group-flush">
+                                @foreach (var movimiento in movimientosDeCompra)
+                                {
+                                    // Ahora podemos acceder a la Compra a través del Movimiento
+                                    var compra = movimiento.Compra;
+
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <p class="mb-1">@movimiento.Descripcion.Split('(')[0].Trim()</p>
+                                            <small class="text-muted">Próximo pago: @compra.FechaVencimientoProximaCuota.ToString("dd 'de' MMMM")</small>
+                                        </div>
+                                        <button type="submit" name="accion" value="pagarCuota" asp-route-compraId="@compra.MovimientoId" asp-route-tarjetaNumero="@tarjeta.NumeroCuenta" class="btn btn-success">
+                                            Pagar Cuota (@compra.PagoMensual.ToString("C"))
+                                        </button>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted p-3">No tienes deudas activas en esta tarjeta.</p>
+                        }
+                    </div>
+                </div>
+            }
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">No tienes tarjetas de crédito para pagar.</div>
+    }
+
+    <div class="text-center mt-4">
+        <a asp-page="/Dashboard" class="btn btn-secondary">Volver al Menú</a>
+    </div>
+</div>

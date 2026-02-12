@@ -1,0 +1,129 @@
+﻿@page
+@model ProyectoFinal.Pages.PrivacyModel
+@{
+    ViewData["Title"] = "Acceso Clientes";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/privacy.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+}
+
+<div class="registro-container">
+    <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header">
+            <h2 class="card-title fw-bold mb-4 d-flex justify-content-center align-items-center" style="height: 100%;">Iniciar sesión</h2>
+        </div>
+        <div class="card-body">
+            @if (Model.CuentaBloqueada)
+            {
+                <div class="text-center">
+                    <i class="fas fa-lock fa-4x text-danger mb-3"></i>
+                    <h3 class="font-weight-light my-3">Cuenta Bloqueada</h3>
+                    <p class="text-muted">Has excedido el número de intentos permitidos.</p>
+                    <div class="alert alert-warning mt-3">
+                        Tu cuenta se bloqueó por tu seguridad, podrás volver al ingresar en
+                        <strong id="countdown" class="text-danger fs-5">--:--:--</strong>
+                    </div>
+                </div>
+            }
+            else
+            {
+                @if (TempData["RegistroExitoso"] != null)
+                {
+                    <div class="alert alert-success text-center">
+                        Registro exitoso, ahora puedes iniciar sesión
+                    </div>
+                }
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success text-center">@TempData["SuccessMessage"]</div>
+                }
+
+                <form method="post">
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger text-center" role="alert">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.NombreUsuario" class="form-control" id="inputNombreUsuario" type="text" required />
+                        <label for="inputNombreUsuario">Nombre de usuario</label>
+                        <span asp-validation-for="Input.NombreUsuario" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Clave" class="form-control" id="inputPassword" type="password" required />
+                        <label for="inputPassword">Clave</label>
+                        <span asp-validation-for="Input.Clave" class="text-danger"></span>
+                    </div>
+                    <div class="d-grid mt-4 mb-0">
+                        <button class="btn btn-primary btn-block" type="submit">Iniciar Sesión</button>
+                    </div>
+                </form>
+            }
+        </div>
+        @if (!Model.CuentaBloqueada)
+        {
+            <div class="card-footer text-center py-3">
+                <div class="small">
+                    <a asp-page="/Registro">¿No tienes una cuenta? Regístrate aquí</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        @if (Model.CuentaBloqueada && Model.TiempoDesbloqueo.HasValue)
+        {
+                <text>
+                    try {
+                        const countdownElement = document.getElementById('countdown');
+                        if (countdownElement) {
+                            const unlockTime = new Date('@Model.TiempoDesbloqueo.Value.ToString("yyyy-MM-ddTHH:mm:ss")');
+
+                            function updateCountdown() {
+                                const now = new Date().getTime();
+                                const distance = unlockTime.getTime() - now;
+
+                                if (distance < 0) {
+                                    countdownElement.innerHTML = "¡AHORA!";
+                                    countdownElement.className = "text-success fs-5";
+                                    setTimeout(() => {
+                                        window.location.reload();
+                                    }, 2000);
+                                    return;
+                                }
+
+                                // Calcular horas, minutos y segundos
+                                const hours = Math.floor(distance / (1000 * 60 * 60));
+                                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                                // Formato [hh:mm:ss]
+                                const formattedTime =
+                                    hours.toString().padStart(2, '0') + ':' +
+                                    minutes.toString().padStart(2, '0') + ':' +
+                                    seconds.toString().padStart(2, '0');
+
+                                countdownElement.innerHTML = '[' + formattedTime + ']';
+                            }
+
+                            // Actualizar inmediatamente y luego cada segundo
+                            updateCountdown();
+                            const intervalId = setInterval(updateCountdown, 1000);
+                        }
+                    } catch (e) {
+                        console.error("Ocurrió un error en el script del contador:", e);
+                        const countdownElement = document.getElementById('countdown');
+                        if(countdownElement) {
+                            countdownElement.innerHTML = "[Error]";
+                        }
+                    }
+                </text>
+        }
+    </script>
+}

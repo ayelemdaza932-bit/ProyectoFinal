@@ -1,0 +1,109 @@
+﻿@page
+@model DashboardModel
+@{
+    ViewData["Title"] = "Mi Cuenta";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+}
+
+<div class="container dashboard-container">
+    <div class="text-center mb-4">
+        <img src="/images/avatars/@(Model.AvatarUsuario ?? "default.png")"
+             alt="Avatar"
+             class="rounded-circle border"
+             style="width: 120px; height: 120px; object-fit: cover;">
+    </div>
+    <div class="welcome-header text-center">
+        <h2>Bienvenido de nuevo, @Model.UsuarioLogueado.NombreCompleto</h2>
+        <p class="lead">¿Qué te gustaría hacer hoy?</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success text-center">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (Model.StatusIntereses != null && Model.StatusIntereses.Any())
+    {
+        <div class="row mb-4">
+            @foreach (var status in Model.StatusIntereses)
+            {
+                <div class="col-12 mb-3">
+                    <div class="alert @status.Color d-flex align-items-center shadow-sm" role="alert" style="border-left: 5px solid;">
+                        <div class="flex-shrink-0 me-3">
+                            <i class="@status.Icono fa-2x"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h5 class="alert-heading mb-1">Cuenta de Ahorros (...@status.NumeroCuenta)</h5>
+                            <p class="mb-0">@Html.Raw(status.Mensaje)</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Consignar" class="btn-transaction">
+                <i class="fas fa-wallet fa-3x"></i>
+                <span>Consignar</span>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Retirar" class="btn-transaction">
+                <i class="fas fa-money-bill-wave fa-3x"></i>
+                <span>Retirar</span>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Transferir" class="btn-transaction">
+                <i class="fas fa-exchange-alt fa-3x"></i>
+                <span>Transferir</span>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Movimientos" class="btn-transaction">
+                <i class="fas fa-history fa-3x"></i>
+                <span>Ver Movimientos</span>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/PagarTarjeta" class="btn-transaction">
+                <i class="fas fa-credit-card"></i>
+                <span>Pagar Tarjeta</span>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/CrearCuenta" class="btn-transaction">
+                <i class="fas fa-plus-circle fa-3x"></i>
+                <span>Crear Cuenta</span>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/ConsultarSaldo" class="btn-transaction">
+                <i class="fas fa-list-alt fa-3x"></i>
+                <span>Consultar saldo de mis cuentas</span>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <a asp-page="/Perfil" class="btn-transaction">
+                <i class="fas fa-user-circle fa-3x"></i>
+                <span>Perfil</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <form method="post" asp-page-handler="Logout">
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+            </button>
+        </form>
+    </div>
+</div>

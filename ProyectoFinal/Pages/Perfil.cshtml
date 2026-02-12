@@ -1,0 +1,490 @@
+﻿@page
+@model ProyectoFinal.Pages.PerfilModel
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/privacy.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .perfil-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #7e57c2, #5e35b1);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(126, 87, 194, 0.3);
+        }
+
+        .avatar-large {
+            width: 140px;
+            height: 140px;
+            border: 5px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @@media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e8eaf6;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e8eaf6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title-section {
+            color: #5e35b1;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+            .info-item:last-child {
+                border-bottom: none;
+            }
+
+        .info-label {
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: #374151;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @@media (max-width: 576px) {
+            .avatar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .avatar-option {
+            transition: all 0.3s ease;
+            border-radius: 50%;
+            padding: 3px;
+            cursor: pointer;
+        }
+
+        .avatar-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid #e5e7eb;
+        }
+
+            .avatar-img.selected {
+                border: 3px solid #7e57c2 !important;
+                box-shadow: 0 5px 15px rgba(126, 87, 194, 0.3);
+            }
+
+        .avatar-option:hover .avatar-img {
+            transform: scale(1.05);
+            border-color: #7e57c2;
+        }
+
+        .form-floating {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+            .form-control:focus {
+                border-color: #7e57c2;
+                box-shadow: 0 0 0 3px rgba(126, 87, 194, 0.1);
+                background: white;
+            }
+
+            .form-control:read-only {
+                background-color: #f8f9fa;
+                cursor: not-allowed;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7e57c2, #5e35b1);
+            border: none;
+            border-radius: 12px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(126, 87, 194, 0.4);
+                background: linear-gradient(135deg, #5e35b1, #7e57c2);
+                color: white;
+            }
+
+        .btn-secondary {
+            background: #6b7280;
+            border: none;
+            border-radius: 12px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+            .btn-secondary:hover {
+                background: #4b5563;
+                transform: translateY(-2px);
+                color: white;
+            }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #7e57c2;
+            color: #7e57c2;
+            border-radius: 12px;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-outline:hover {
+                background: #7e57c2;
+                color: white;
+                transform: translateY(-2px);
+            }
+
+        .alert-custom {
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #ede7f6, #d1c4e9);
+            color: #5e35b1;
+            font-weight: 500;
+            border-left: 4px solid #7e57c2;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+            margin: 2rem 0;
+        }
+
+        .floating-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .text-muted-custom {
+            color: #9ca3af !important;
+        }
+    </style>
+}
+
+<div class="perfil-container">
+    <div class="profile-header">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center text-md-start">
+                <img src="/images/avatars/@Model.UsuarioActual?.Avatar"
+                     alt="Avatar actual"
+                     class="rounded-circle avatar-large"
+                     style="object-fit: cover;">
+            </div>
+            <div class="col-md-9 text-center text-md-start mt-3 mt-md-0">
+                <h1 class="display-5 fw-bold mb-2">Mi Perfil</h1>
+                <p class="lead mb-3 opacity-90">@Model.UsuarioActual?.NombreCompleto</p>
+                <p class="mb-0 opacity-75">
+                    <i class="fas fa-user me-2"></i>@Model.UsuarioActual?.NombreUsuario
+                </p>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-custom alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@Model.Mensaje
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="main-content">
+        <div class="left-column">
+            <div class="info-card">
+                <h4 class="card-title-section">
+                    <i class="fas fa-info-circle"></i>Información Personal
+                </h4>
+
+                <div class="info-item">
+                    <span class="info-label">Nombre Completo</span>
+                    <span class="info-value">@Model.UsuarioActual?.NombreCompleto</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Usuario</span>
+                    <span class="info-value">@Model.UsuarioActual?.NombreUsuario</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Identificación</span>
+                    <span class="info-value">@Model.UsuarioActual?.Identificacion</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Celular</span>
+                    <span class="info-value">
+                        @(string.IsNullOrEmpty(Model.UsuarioActual?.Celular) ?
+                                                Html.Raw("<span class='text-muted-custom'>No registrado</span>") :
+                                                Model.UsuarioActual.Celular)
+                    </span>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h5 class="card-title-section">
+                    <i class="fas fa-user-edit"></i>Seleccionar Avatar
+                </h5>
+
+                <div class="avatar-grid">
+                    @foreach (var avatar in Model.AvataresDisponibles)
+                    {
+                        <div class="avatar-option text-center">
+                            @* El name="Input.AvatarSeleccionado" es crucial para el JS *@
+                            <input type="radio" asp-for="Input.AvatarSeleccionado" value="@avatar"
+                                   class="d-none" />
+                            <img src="/images/avatars/@avatar"
+                                 alt="@avatar"
+                                 class="rounded-circle avatar-img @(avatar == Model.Input.AvatarSeleccionado ? "selected" : "")"
+                                 onclick="seleccionarAvatar(this)">
+                        </div>
+                    }
+                </div>
+                <span asp-validation-for="Input.AvatarSeleccionado" class="text-danger small d-block mt-2" id="avatar-validation-message"></span>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="form-card">
+                <h4 class="card-title-section">
+                    <i class="fas fa-edit"></i>Editar Información Personal
+                </h4>
+
+                <form method="post" asp-page-handler="Datos" id="form-datos-personales">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="Input.Identificacion" class="form-control" readonly
+                                       onclick="mostrarAlertaIdentificacion()" />
+                                <label for="Input_Identificacion" class="floating-label">
+                                    <i class="fas fa-id-card me-2"></i>Identificación
+                                </label>
+                            </div>
+                            <small class="text-muted-custom">
+                                <i class="fas fa-lock me-1"></i>Campo bloqueado por seguridad
+                            </small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="Input.Celular" class="form-control" />
+                                <label for="Input_Celular" class="floating-label">
+                                    <i class="fas fa-mobile-alt me-2"></i>Celular
+                                </label>
+                                <span asp-validation-for="Input.Celular" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating">
+                        <input asp-for="Input.NombreCompleto" class="form-control" />
+                        <label for="Input_NombreCompleto" class="floating-label">
+                            <i class="fas fa-user me-2"></i>Nombre Completo
+                        </label>
+                        <span asp-validation-for="Input.NombreCompleto" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating">
+                        <input asp-for="Input.NombreUsuario" class="form-control" />
+                        <label for="Input_NombreUsuario" class="floating-label">
+                            <i class="fas fa-at me-2"></i>Nombre de Usuario
+                        </label>
+                        <span asp-validation-for="Input.NombreUsuario" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2 flex-wrap mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Guardar Cambios
+                        </button>
+                        <a asp-page="/Dashboard" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Volver
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-card">
+                <h4 class="card-title-section">
+                    <i class="fas fa-lock"></i>Cambiar Contraseña
+                </h4>
+
+                <form method="post" asp-page-handler="Password">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="Input.ClaveActual" class="form-control" type="password"
+                                       style="text-align: left;" placeholder=" " />
+                                <label for="Input_ClaveActual" class="floating-label">Contraseña Actual</label>
+                                <span asp-validation-for="Input.ClaveActual" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="Input.NuevaClave" class="form-control" type="password"
+                                       style="text-align: left;" placeholder=" " />
+                                <label for="Input_NuevaClave" class="floating-label">Nueva Contraseña</label>
+                                <span asp-validation-for="Input.NuevaClave" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-key me-2"></i>Actualizar Contraseña
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function mostrarAlertaIdentificacion() {
+            Swal.fire({
+                icon: 'info',
+                title: 'Campo Bloqueado',
+                text: 'No es posible cambiar el número de identificación de la cuenta',
+                confirmButtonColor: '#7e57c2',
+                confirmButtonText: 'Entendido'
+            });
+        }
+
+        function seleccionarAvatar(element) {
+            // 'element' es la <img> que se cliqueó
+            document.querySelectorAll('.avatar-img').forEach(img => {
+                img.classList.remove('selected');
+            });
+            element.classList.add('selected');
+
+            // Marca el <input> radio que está ANTES de la <img>
+            const radio = element.previousElementSibling;
+            if (radio && radio.type === 'radio') {
+                radio.checked = true;
+            }
+
+            // Oculta el mensaje de validación si existía
+            const validationMessage = document.getElementById('avatar-validation-message');
+            if (validationMessage) {
+                validationMessage.style.display = 'none';
+            }
+        }
+
+        // ----- CORRECCIÓN JAVASCRIPT -----
+        // Esta función ahora hace DOS cosas:
+        // 1. Muestra el avatar actual al cargar la página.
+        // 2. Añade un "escuchador" al formulario para inyectar el avatar antes de enviarlo.
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- PARTE 1: Mostrar avatar actual (lógica que ya tenías) ---
+            const avatarActual = '@Model.Input.AvatarSeleccionado';
+            if (avatarActual) {
+                const radio = document.querySelector(`input[name="Input.AvatarSeleccionado"][value="${avatarActual}"]`);
+                if (radio) {
+                    radio.checked = true;
+                    const img = radio.nextElementSibling; // La <img> que sigue al <input>
+                    if (img && img.classList.contains('avatar-img')) {
+                        img.classList.add('selected');
+                    }
+                }
+            }
+
+            // --- PARTE 2: Inyectar el avatar en el formulario antes de enviar ---
+            const form = document.getElementById('form-datos-personales');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    // Buscar el <input> de avatar que está chequeado (en la columna izq)
+                    const avatarSeleccionado = document.querySelector('input[name="Input.AvatarSeleccionado"]:checked');
+
+                    if (avatarSeleccionado) {
+                        // Comprobar si ya existe un campo oculto en el formulario
+                        let hiddenInput = form.querySelector('input[type="hidden"][name="Input.AvatarSeleccionado"]');
+
+                        // Si no existe, crearlo y añadirlo al formulario
+                        if (!hiddenInput) {
+                            hiddenInput = document.createElement('input');
+                            hiddenInput.type = 'hidden';
+                            hiddenInput.name = 'Input.AvatarSeleccionado'; // Debe coincidir con asp-for
+                            form.appendChild(hiddenInput);
+                        }
+
+                        // Asignar el valor del avatar seleccionado al campo oculto
+                        hiddenInput.value = avatarSeleccionado.value;
+                    }
+                });
+            }
+        });
+    </script>
+}
